@@ -1,0 +1,298 @@
+% Compile twice with pdfLaTeX. All figures are drawn here.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142F40}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AA441D}
+\definecolor{muted}{HTML}{446071}
+\definecolor{ruleblue}{HTML}{B5CED2}
+\definecolor{pale}{HTML}{EFF7F6}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={A quantitative Turán theorem for the triplet Sombor index},
+ pdfauthor={Vova Osmuk (project maintainer)},
+ pdfsubject={Extremal graph theory and Lean 4 formalization},
+ pdfkeywords={triplet Sombor index, Turán graph, extremal graph theory, Lean 4}}
+\newcommand{\repo}{https://github.com/volodimier/triplet-sombor-turan}
+\newcommand{\smallhead}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont #1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\smallhead{EXTREMAL GRAPH THEORY}}
+\fancyhead[R]{\color{muted}\smallhead{TRIPLET SOMBOR INDEX}}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research note\enspace / \enspace 18 December 2026}
+\fancyfoot[R]{\color{sea}\smallhead{\thepage}}
+\renewcommand{\headrule}{\color{ruleblue}\hrule width\headwidth height0.55pt}
+\renewcommand{\footrule}{\color{ruleblue}\hrule width\headwidth height0.55pt\vskip5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\newcommand{\pageheading}[2]{\pdfbookmark[1]{#2}{sec#1}%
+ {\sffamily\bfseries\fontsize{20}{24}\selectfont\color{sea}#1\hspace{10pt}\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\textcolor{sea}{\(\blacksquare\)}}
+\newcommand{\F}{\operatorname{TSO}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\case}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\sym}[1]{\texttt{\small #1}}
+\newcommand{\formal}[2]{\href{\repo/blob/main/#1.lean}{\sym{#2}}}
+\newcommand{\layout}{\fontsize{11.55}{15.15}\selectfont
+ \setlength{\abovedisplayskip}{5.6pt}\setlength{\belowdisplayskip}{5.6pt}
+ \setlength{\abovedisplayshortskip}{3.4pt}\setlength{\belowdisplayshortskip}{4pt}}
+
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-3pt\relax}\layout #1\end{minipage}}\par\endgroup}
+\begin{document}
+\color{ink}\raggedbottom\layout
+\pdfbookmark[1]{The theorem}{thm}
+{\sffamily\bfseries\fontsize{26}{29.5}\selectfont
+A quantitative Tur\'an theorem\\for the triplet Sombor index\par}
+\vspace{2pt}
+{\sffamily\small\color{muted}
+Project maintainer \href{https://github.com/volodimier}{\textbf{Vova Osmuk}}
+\enspace$\cdot$\enspace Lean 4 formalization
+\enspace$\cdot$\enspace AI disclosure on page 5\par}
+\vspace{4pt}
+\lead{Abstract.}For $n\ge3$ and $2\le r\le n$, we determine the maximum triplet Sombor index among $n$-vertex graphs with no clique of size $r+1$. The balanced complete $r$-partite graph is the unique maximizer up to isomorphism. Every nonisomorphic competitor loses at least $\sqrt{3}\,n(n-2)/48$. We prove this by comparing vertex degrees, balancing the part sizes and controlling the spread of triple weights in the extremal graph. The argument allows disconnected competitors.
+
+\subhead{The index and its maximizer}
+All graphs are finite, simple and undirected. For a graph $X$, let $\T_X$ consist of the unordered three-element vertex sets $S$ for which $X[S]$ is connected. Following~[1, 2], put
+\[
+  w_X(S)=\sqrt{\sum_{v\in S}d_X(v)^2},
+  \qquad \F(X)=\sum_{S\in\T_X}w_X(S).
+\]
+Here $d_X(v)$ is the degree in the full graph. Each triangle contributes once.
+The Tur\'an graph $T_r(n)$ has $r$ parts whose sizes differ by at most one. Two vertices are adjacent exactly when they belong to different parts. A graph is $K_{r+1}$-free if it has no $r+1$ pairwise adjacent vertices.
+
+\panel{\case{Theorem.}Let $n\ge3$, $2\le r\le n$ and $B=T_r(n)$. Then $B$ is connected and $K_{r+1}$-free. For any $K_{r+1}$-free graph $G$ on $n$ vertices with $G\not\cong B$,
+\begin{equation}\label{eq:gap}
+  \F(B)-\F(G)\ \ge\ \frac{\sqrt3}{48}\,n(n-2)>0.
+\end{equation}
+Thus equality with the maximum holds exactly for the graphs isomorphic to $B$.
+The minimum loss over nonisomorphic competitors exists and satisfies~\eqref{eq:gap}.}
+
+\vspace{4pt}
+\noindent
+\begin{minipage}[c]{.33\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,...,5}{\coordinate (P\i) at ({90-60*\i}:1.61);}
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{
+ \ifnum\i<\j\relax\pgfmathtruncatemacro{\dij}{\j-\i}
+ \ifnum\dij=3\else\draw[muted,line width=.9pt] (P\i)--(P\j);\fi\fi}}
+\foreach \i/\col/\lab in {0/sea/A,1/rust/B,2/ink/C,3/sea/A,4/rust/B,5/ink/C}
+ \node[circle,inner sep=0pt,minimum size=17pt,fill=\col,text=white,
+ draw=white,line width=1pt,font=\sffamily\bfseries\small] at (P\i) {\lab};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+\lead{Six vertices, no four-clique.}In $T_3(6)$ the two vertices with the same letter form a part. Each vertex has four neighbours. Every triple meets at least two parts, so all $\binom63=20$ triples are connected. Each has weight $4\sqrt3$, giving
+\[
+ \F(T_3(6))=80\sqrt3.
+\]
+There are fifteen ways to pair six labels. All fifteen give the same graph up to relabelling.
+\end{minipage}
+
+\vspace{4pt}
+\subhead{Relation to earlier work}
+Ding, Zuo and Jahanbani~[2, Conj.~2] asked about connected triangle-free graphs of order at least four. Zhou~[3, Thm.~1.4] and Lewis~[4, Thm.~2] proved the triangle-free maximum, also allowing disconnected graphs. Zhou includes order three. This is the case $r=2$. At $r=n$ the restriction is vacuous and the qualitative conclusion recovers~[2, Prop.~5]. Here we treat the whole range of $r$ with one quantitative bound.
+\vfill
+{\small\color{muted}\textsf{\textbf{Keywords}}\enspace Triplet Sombor index, Tur\'an graph, clique-free graph, Lean 4\par
+\textsf{\textbf{MSC 2020}}\enspace 05C35, 05C09, 05C92\hfill
+\href{\repo}{\textsf{github.com/volodimier/triplet-sombor-turan}}\par}
+
+\newpage
+\layout\pageheading{1}{Counting connected triples}
+Put $N=\binom n3$, $m_X=|\T_X|$ and $Q_X=\sum_{S\in\T_X}w_X(S)^2$. The proof will show
+\begin{equation}\label{eq:moments}
+ m_G\le m_B,\qquad Q_G+\tfrac32 N\le Q_B\qquad (G\not\cong B).
+\end{equation}
+The first inequality compares the number of terms in the score. The second gives a margin in their squared weights. Section~3 explains why this margin suffices.
+
+\subhead{A sharp bound at each vertex}
+Fix $v$ of degree $d$ in $X$, and let $c_X(v)$ count the members of $\T_X$ containing $v$. A connected triple through $v$ must include one of its neighbours. Excluding pairs of non-neighbours gives
+\begin{equation}\label{eq:local}
+ c_X(v)\le f(d):=\binom{n-1}{2}-\binom{n-1-d}{2}
+        =\frac{d(2n-3-d)}2 .
+\end{equation}
+Equality holds in a complete multipartite graph. Indeed, once a triple contains an edge, its third vertex lies in a different part from at least one endpoint.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ dot/.style={circle,fill=sea,minimum size=10pt,inner sep=0pt},
+ focus/.style={circle,fill=rust,text=white,inner sep=0pt,minimum size=15pt},
+ line/.style={draw=ink,line width=1.1pt}]
+\foreach \x/\k/\lab in {-5/0/No neighbour of $v$,0/1/Two edges,5/2/Three edges}{
+\begin{scope}[shift={(\x,0)}]
+ \draw[line] (-.75,0)--(.75,0);
+ \ifnum\k>0\draw[line] (0,.93)--(-.75,0);\fi
+ \ifnum\k>1\draw[line] (0,.93)--(.75,0);\fi
+ \node[dot] at (-.75,0){};\node[dot] at (.75,0){};
+ \node[focus] at (0,.93){$v$};
+ \node[font=\sffamily\small\bfseries,text=ink] at (0,-.52){\lab};
+ \ifnum\k=0\node[font=\sffamily\small,text=rust] at (0,-.98){Excluded};
+ \else\node[font=\sffamily\small,text=sea] at (0,-.98){Counted once};\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Each connected triple contributes three incidences and each squared weight is a sum over those same incidences. With $d_v=d_X(v)$, this gives
+\begin{align}
+ 3m_X&=\sum_v c_X(v)\le\sum_v f(d_v),\nonumber\\
+ Q_X&=\sum_v c_X(v)d_v^2\le\sum_v f(d_v)d_v^2. \label{eq:caps}
+\end{align}
+Both upper bounds are nondecreasing in every integer degree, since $f(0)=0$ and $f(d+1)-f(d)=n-2-d\ge0$ for $0\le d\le n-2$.
+
+\subhead{Degree domination}
+For a $K_{r+1}$-free graph $G$, the construction of Erd\H{o}s~[5] gives a complete $r$-partite graph $H$ on the same vertices, allowing empty parts, with $d_H(v)\ge d_G(v)$ for every $v$. To see this, induct on $r$. For $r=1$ the graph is edgeless. An empty vertex set also needs no construction.
+
+Choose a vertex of largest degree. Its neighbourhood $U$ is $K_r$-free, since any $r$-clique in $U$ would extend to an $(r+1)$-clique. Apply induction inside $U$, put the remaining vertices into one part and join all of them to $U$. Every vertex in $U$ has at least its old internal degree and is adjacent to every outside vertex. Each outside vertex now has degree $|U|$, the old maximum.
+
+By~\eqref{eq:caps} and equality for $H$, we have $m_G\le m_H$ and $Q_G\le Q_H$. The next step obtains the quantitative loss.
+\vspace{3pt}
+\panel{\case{Why use degrees?}The five-cycle is triangle-free, yet no bipartite graph contains it as a subgraph. Its vertices all have degree two. A complete bipartite graph with parts of sizes two and three dominates these degrees, which is all the comparison needs.}
+
+\newpage
+\layout\pageheading{2}{Balancing the parts}
+Retain the graph $H$ constructed in Section~1 and suppose that $G\not\cong B$. A part of size $a$ in $H$ has constant degree $n-a$. Its contributions to $3m_H$ and $Q_H$ are therefore
+\[
+ M(a)=a f(n-a),\qquad P(a)=M(a)(n-a)^2
+    =\tfrac12 a(n-a)^3(n+a-3).
+\]
+In particular, the two sums depend only on the part sizes.
+
+\subhead{Case 1. Two part sizes differ by at least two}
+Move one vertex from a part of size $x$ to one of size $y$, where $x\ge y+2$. Form the complete multipartite graph for these new parts. Write
+\[
+ q=x-y-2\ge0,\qquad t=n-x-y\ge0.
+\]
+The change in $3m_H$ is
+\[
+ M(x-1)+M(y+1)-M(x)-M(y)=\tfrac32(q+1)(q+2y)\ge0.
+\]
+For the change $\Delta=P(x-1)+P(y+1)-P(x)-P(y)$ in $Q_H$, substituting $x=q+y+2$ and $n=t+x+y$ and expanding gives
+\begin{equation}\label{eq:transfer}
+\begin{aligned}
+ 4\Delta&=(q+1)(6N+R),\\
+ R&=q^3+(2y+1)q^2+(16y+4)q+12y^2+24y\\
+ &\quad + t\bigl(5q^2+(36y+16)q+36y^2+48y+2\bigr)\\
+ &\quad +3t^2(7q+14y+3)+7t^3.
+\end{aligned}
+\end{equation}
+All terms of $R$ are nonnegative, even if $y=0$. Hence a single move gains at least $3N/2$ in $Q$. Each move decreases the sum of squared part sizes by $2(x-y-1)>0$, so iteration terminates. Writing $n=ar+b$ with $0\le b<r$, the final sizes must be $b$ copies of $a+1$ and $r-b$ copies of $a$. They are the sizes in $B$. This proves~\eqref{eq:moments} in the first case.
+
+\panel{\case{One move on eight vertices.}Changing the sizes $(4,2,2)$ to $(3,3,2)$ increases the triple count from $52$ to $54$ and $Q$ from $4176$ to $4512$. The gain in $Q$ is $336$, compared with the guaranteed $3\binom83/2=84$.}
+
+\subhead{Case 2. The parts of $H$ are already balanced}
+Now $H\cong B$. By the equality case of Tur\'an's theorem for edges~[6], $G$ has strictly fewer edges than $H$. Thus the total degree deficit is at least two. At any vertex write $d=d_G(v)$ and $D=d_H(v)$. We have
+\[
+ d\le D,\qquad D\ge n-\lceil n/r\rceil\ge(n-1)/2.
+\]
+Between $(n-1)/2$ and $n-1$, the polynomial $f$ is bounded below by its value at $(n-1)/2$. Indeed, setting $u=(n-1)/2$ gives $2(f(D)-f(u))=(D-u)(2n-3-D-u)\ge0$. Hence
+\[
+ D f(D)\ge\frac{(n-1)^2(3n-5)}{16}
+  =\frac{3N}{4}+\frac{(n-1)((n-2)^2+1)}{16}.
+\]
+Integer monotonicity of $f$ and $D^2-d^2\ge D(D-d)$ give
+\[
+ f(D)D^2-f(d)d^2\ge f(D)D(D-d)\ge\tfrac34 N(D-d).
+\]
+Summing and applying~\eqref{eq:caps} gives $Q_B-Q_G\ge3N/2$. Also $m_G\le m_H=m_B$, completing~\eqref{eq:moments}.
+
+\newpage
+\layout\pageheading{3}{From squared weights to the index}
+We need to compare sums of square roots. The key is that all triple weights of $B$ lie in a short interval. Write $a$ and $b$ for the minimum and maximum degrees of $B$. As $b-a\le1$, we have
+\[
+  \sqrt3\,a\le w_B(S)\le\sqrt3\,b,\qquad
+  \left(w_B(S)-s\right)^2\le\tfrac34,\qquad s=\frac{\sqrt3}{2}(a+b).
+\]
+Use the \emph{same} midpoint $s$ for both graphs. Summing $2sw=w^2+s^2-(w-s)^2$ gives the exact identity
+\begin{equation}\label{eq:mid}
+ 2s\,\F(X)=Q_X+s^2m_X-\sum_{S\in\T_X}(w_X(S)-s)^2.
+\end{equation}
+For $B$ the last sum is at most $3m_B/4$. For $G$ its nonnegativity suffices. Subtract the two versions of~\eqref{eq:mid} and use~\eqref{eq:moments} and $m_B\le N$ to obtain
+\[
+ \begin{aligned}
+ 2s\bigl(\F(B)-\F(G)\bigr)
+   &\ge Q_B-Q_G+s^2(m_B-m_G)-\tfrac34 m_B\\
+   &\ge \tfrac32 N-\tfrac34 N=\tfrac34 N.
+ \end{aligned}
+\]
+Since $0<s\le\sqrt3(n-1)$, division yields
+\[
+ \F(B)-\F(G)\ge\frac{3N}{8\sqrt3(n-1)}
+     =\frac{\sqrt3}{48}\,n(n-2).
+\]
+A clique in $B$ uses at most one vertex from each part. Vertices in the same part have a common neighbour in another part, so $B$ is connected. Isomorphisms preserve the index by relabelling triples. This proves admissibility and uniqueness.
+
+\subhead{What is the smallest loss?}
+The edgeless graph is admissible and is not isomorphic to $B$. Fix the vertex set $\{0,\ldots,n-1\}$. There are finitely many graphs on this set. Thus the set below is finite and nonempty, and its minimum satisfies
+\[
+ \delta_{n,r}:=\min_{\substack{|V(G)|=n,\ G\text{ is }K_{r+1}\text{-free}\\G\not\cong B}}
+      \bigl(\F(B)-\F(G)\bigr)\ \ge\ \frac{\sqrt3}{48}\,n(n-2).
+\]
+This completes the proof of the theorem.\qedmark
+
+\lead{A finite comparison.}For six vertices the guaranteed loss is $\sqrt3/2\approx0.8660$ for every $r$. The actual minimum depends on $r$. The following values come from direct enumeration, rounded to six decimal places.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rcrrr@{}}
+\toprule
+$r$ & Part sizes & Admissible graphs & Labelled winners & $\delta_{6,r}$\\
+\midrule
+2 & $3,3$ & $5\,789$ & 10 & 10.742990\\
+3 & $2,2,2$ & $27\,626$ & 15 & 14.720424\\
+4 & $2,2,1,1$ & $32\,596$ & 45 & 12.242915\\
+5 & $2,1,1,1,1$ & $32\,767$ & 15 & 11.521835\\
+6 & $1,1,1,1,1,1$ & $32\,768$ & 1 & 10.876266\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The theorem gives a uniform lower bound. Determining $\delta_{n,r}$ exactly and classifying the graphs attaining it are further questions.
+
+\newpage
+\layout\pageheading{4}{Formalization and verification}
+The \href{\repo}{Lean project} uses Lean and Mathlib 4.37.0. Its public definition sums over the three-element sets whose induced graph is connected. Internally, the proof recognizes a connected triple by two edges with a common endpoint. The equivalence and invariance under relabelling are proved in \formal{Turan/Index}{Turan/Index.lean}.
+
+\subhead{Five checked statements}
+The independent \formal{Challenge}{Challenge} module gives the specification. The \formal{Solution}{Solution} module imports the proofs without importing that specification. The following declarations are in the namespace \sym{TripletTuran}.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textsf{\textbf{Declaration}} & \textsf{\textbf{Mathematical content}}\\
+\midrule
+\formal{Turan/Examples}{admissible} & $T_r(n)$ is connected and $K_{r+1}$-free.\\
+\formal{Solution}{gap\_positive} & The bound is positive for $n\ge3$.\\
+\formal{Solution}{gap\_bound} & Inequality~\eqref{eq:gap} holds for each nonisomorphic competitor.\\
+\formal{Solution}{maximum} & Equality with the maximum characterizes $T_r(n)$.\\
+\formal{Solution}{minimum\_gap} & A closest competitor exists and satisfies~\eqref{eq:gap}.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At $r=2$, \formal{StatementCheck}{StatementCheck.lean} derives the original connected case of~[2, Conj.~2]. It identifies the two parts with odd and even labels. The project adapts definitions and relabelling proofs from the earlier \href{https://github.com/volodimier/triplet-sombor-proof}{triplet Sombor formalization}.
+
+\lead{Checks.}Lean kernel replay and local Comparator checks passed. The proofs use only \sym{propext}, \sym{Classical.choice} and \sym{Quot.sound}. The \href{\repo/blob/main/Palomar-Checks.txt}{verification report} describes the local sandbox configuration. A separate \href{\repo/blob/main/tests/exhaustive.cpp}{C++ test} enumerated all $2\,131\,016$ labelled graphs of orders three through seven. It bounded square roots with integer arithmetic in units of $10^{-12}$ and checked the gap and the winning shapes. The numerical table is a computational illustration outside the Lean proof.
+
+\lead{Authorship and scope.}Vova Osmuk directed the project. OpenAI ChatGPT and Codex generated the argument, formalization, tests and text. We make no claim of publication priority or independent human peer review.
+
+\subhead{References}
+\begingroup\fontsize{10.5}{13.5}\selectfont\setlength{\parskip}{4pt}
+\newcommand{\refitem}[1]{\par\hangindent=19pt\hangafter=1\makebox[19pt][l]{{\sffamily\bfseries\color{sea}[#1]}}}
+\refitem{1}M.~A. Sultan, F.~Shaveisi and B.~Edalatzadeh.
+\href{https://doi.org/10.46793/match.97-3.18026}{Triplet Sombor Index of Graphs}.
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{97} (2027), 1263--1280.
+
+\refitem{2}X.~Ding, X.~Zuo and A.~Jahanbani.
+\href{https://doi.org/10.46793/match.98-1.46726}{On the Triplet Sombor Index: Corrections and Extremal Results}.
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{98} (2027), 457--476.
+
+\refitem{3}P.~Zhou. \href{https://doi.org/10.5281/zenodo.25273354}{The Mantel--Tur\'an Problem for the Triplet Sombor Index: Resolution of a Conjecture of Ding, Zuo, and Jahanbani}. Version 1.0.1 (2026), Theorems 1.2--1.4.
+
+\refitem{4}Z.~J. Lewis. \href{https://github.com/ZachL111/open-conjectures-public/blob/v2026.12.16/problems/graph-hunt-2/triplet-sombor/triplet-sombor.pdf}{Three conjectures on the triplet Sombor index}. Release v2026.12.16, Thm.~2.
+
+\refitem{5}P.~Erd\H{o}s. \href{https://www.renyi.hu/~p_erdos/1971-27.pdf}{Tur\'an P\'al gr\'af t\'etel\'er\H{o}l} (in Hungarian). \emph{Mat. Lapok} \textbf{21} (1970), 249--251.
+
+\refitem{6}P.~Tur\'an. \href{https://real-j.mtak.hu/7297/}{On an extremal problem in graph theory} (in Hungarian).
+\emph{Mat. Fiz. Lapok} \textbf{48} (1941), 436--452. See also the \href{https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean}{Mathlib proof of Tur\'an's theorem}.\par
+\endgroup
+\end{document}

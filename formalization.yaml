@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: A quantitative Turán theorem for the triplet Sombor index
+  description: >-
+    For n ≥ 3 and 2 ≤ r ≤ n, consider all simple graphs on n vertices with
+    no clique of size r+1. For each unordered three-vertex set that induces
+    a connected graph, sum the squares of its degrees in the full graph and
+    take the square root. The sum of these weights is uniquely maximized
+    up to isomorphism by the balanced complete r-partite graph T_r(n).
+    The minimum loss among all other shapes exists and is at least
+    √3 n(n−2)/48. Disconnected graphs are included.
+  authors: [volodimier]
+  responsible_maintainers: [volodimier]
+  license: MIT
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C09, 05C92]
+
+sources:
+  - title: "On the Triplet Sombor Index: Corrections and Extremal Results"
+    authors: [Xiaoye Ding, Xuewu Zuo, Akbar Jahanbani]
+    id: https://doi.org/10.46793/match.98-1.46726
+    type: paper
+    location: "Proposition 5 and Section 5, Conjecture 2"
+    relationship: adapts
+    note: >-
+      The conjecture treats connected triangle-free graphs with n ≥ 4.
+      Proposition 5 gives the unrestricted maximum. The general clique
+      restriction and quantitative gap are extensions
+      studied in this project.
+  - title: Triplet Sombor Index of Graphs
+    authors: [Mina Abdulkareem Sultan, Farzad Shaveisi, Behrouz Edalatzadeh]
+    id: https://doi.org/10.46793/match.97-3.18026
+    type: paper
+    location: Definition 1
+    relationship: background
+    note: Each connected induced triple contributes once, including a triangle.
+  - title: Turán Pál gráf tételéről
+    authors: [Pál Erdős]
+    id: https://www.renyi.hu/~p_erdos/1971-27.pdf
+    type: paper
+    location: "Mat. Lapok 21 (1970), 249–251, degree domination theorem"
+    relationship: background
+    note: We formalize the construction by induction on the number of parts.
+  - title: Turán's theorem in Mathlib
+    authors: [Mathlib contributors]
+    id: https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean
+    type: other
+    location: SimpleGraph.IsTuranMaximal.nonempty_iso_turanGraph
+    relationship: background
+    note: The proof uses the equality case of the classical edge theorem.
+
+related_formalizations:
+  - id: https://github.com/volodimier/triplet-sombor-proof
+    relationship: builds-on
+    note: >-
+      The index and its interpretation use the earlier project's definitions
+      and adapt proofs for triples and relabelling under its MIT license.
+      The proof here recovers its Conjecture 2 as a special case.
+  - id: https://doi.org/10.5281/zenodo.25273354
+    relationship: independent
+    note: Pengcheng Zhou's Theorem 1.4 gives the triangle-free maximum including disconnected graphs and n = 3.
+  - id: https://github.com/ZachL111/open-conjectures-public/tree/v2026.12.16/problems/graph-hunt-2/triplet-sombor/lean
+    relationship: independent
+    note: Zachary J. Lewis's Theorem 2 gives the triangle-free maximum including disconnected graphs for n ≥ 4.
+
+status:
+  scope: >-
+    Five public results cover admissibility, positivity, the uniform gap
+    estimate, the maximum with its equality case, and existence of a
+    closest competing graph with that estimate. The counts exclude the
+    five intentional theorem placeholders in the separate Challenge module.
+    Solution and its dependencies contain complete proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [ChatGPT, OpenAI Codex]
+      framework: OpenAI ChatGPT and Codex
+      tool_setup: >-
+        AI agents developed the argument and the Lean formalization with
+        Lean, Mathlib and Lake. They used compiler feedback, Python, an
+        exhaustive C++ test, kernel replay and Comparator to check the work.
+      prompting_notes: >-
+        The maintainer requested a generalization of the earlier triplet
+        Sombor project, including uniqueness, the gap and verification.
+  notes: >-
+    The human maintainer Vova Osmuk (volodimier) directed the project. AI systems
+    generated the mathematical argument, formal proofs and exposition.
+
+fidelity:
+  divergences: >-
+    The published triangle-free conjecture is a special case. We allow
+    all n ≥ 3, 2 ≤ r ≤ n, and disconnected graphs. Uniqueness means
+    uniqueness of the maximizer up to isomorphism. The estimate gives a
+    lower bound for the minimum gap. Its sharp value and the classification
+    of all runners-up are outside the claim.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The paper in paper/main.pdf contains the proof and a table mapping the
+    five public claims to Lean. The table of finite gaps is an illustration.
+    StatementCheck.lean proves the original connected triangle-free statement
+    via an explicit relabelling. The finite test enumerates every labelled
+    graph of orders 3 through 7. The project makes no claim of publication
+    priority or human peer review.
+
+alignment:
+  namespace: TripletTuran
+  statements:
+    - source: "Paper, p. 1, theorem on admissibility of the Turán graph"
+      lean: TripletTuran.admissible
+      module: Turan.Examples
+      status: proved
+      note: The Turán graph is connected and contains no clique of order r+1.
+    - source: "Paper, p. 1, positivity in equation (1)"
+      lean: TripletTuran.gap_positive
+      module: Solution
+      status: proved
+      note: The explicit lower bound is positive for every n ≥ 3.
+    - source: "Paper, p. 1, the inequality in equation (1)"
+      lean: TripletTuran.gap_bound
+      module: Solution
+      status: proved
+      note: Every admissible graph that is not isomorphic to the winner loses at least √3 n(n−2)/48.
+    - source: "Paper, p. 1, theorem on the maximum and equality case"
+      lean: TripletTuran.maximum
+      module: Solution
+      status: proved
+      note: The balanced complete r-partite graph alone maximizes the score up to isomorphism.
+    - source: "Paper, p. 4, minimum loss over nonisomorphic competitors"
+      lean: TripletTuran.minimum_gap
+      module: Solution
+      status: proved
+      note: On Fin n a closest nonisomorphic competitor exists and satisfies the gap estimate.

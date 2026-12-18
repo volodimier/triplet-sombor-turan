@@ -1,0 +1,155 @@
+Checked 17 Lean files and 5 Comparator targets.
+$ lean --version
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [3404/3431] Built Turan.Basic (1.5s)
+✔ [3406/3431] Built Turan.Model (1.6s)
+✔ [3407/3431] Built Turan.Deficit (2.4s)
+✔ [3409/3431] Built Turan.Variance (2.5s)
+✔ [3412/3431] Built Turan.Domination (1.4s)
+✔ [3414/3431] Built Turan.Counts (1.4s)
+✔ [3416/3431] Built Turan.Transfer (3.4s)
+✔ [3418/3431] Built Turan.Examples (1.2s)
+✔ [3420/3431] Built Turan.Index (1.4s)
+✔ [3422/3431] Built Turan.Balance (1.8s)
+✔ [3424/3431] Built Turan.Comparison (2.2s)
+✔ [3426/3431] Built Turan (1.3s)
+✔ [3429/3431] Built Solution (1.5s)
+Build completed successfully (3431 jobs).
+$ lake build Challenge
+⚠ [3387/3389] Built Challenge (1.6s)
+warning: Challenge.lean:32:8: declaration uses `sorry`
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:42:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:58:8: declaration uses `sorry`
+Build completed successfully (3389 jobs).
+$ lake env lean -DwarningAsError=true Audit.lean
+def TripletTuran.index : {V : Type} → [Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G =>
+  ∑ s ∈ Finset.powersetCard 3 Finset.univ with (SimpleGraph.induce (↑s) G).Connected, √(∑ x ∈ s, ↑(G.degree x) ^ 2)
+def SimpleGraph.turanGraph : (n : ℕ) → ℕ → SimpleGraph (Fin n) :=
+fun n r => { Adj := fun v w => ↑v % r ≠ ↑w % r, symm := ⋯, loopless := ⋯ }
+def SimpleGraph.CliqueFree.{u_1} : {α : Type u_1} → SimpleGraph α → ℕ → Prop :=
+fun {α} G n => ∀ (t : Finset α), ¬G.IsNClique n t
+TripletTuran.admissible (n r : ℕ) (hn : 3 ≤ n) (hr : 2 ≤ r) (hrn : r ≤ n) :
+  (SimpleGraph.turanGraph n r).Connected ∧ (SimpleGraph.turanGraph n r).CliqueFree (r + 1)
+TripletTuran.gap_positive (n : ℕ) (hn : 3 ≤ n) : 0 < √3 * ↑n * (↑n - 2) / 48
+TripletTuran.gap_bound {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) (hn : 3 ≤ Fintype.card V) (hr : 2 ≤ r)
+  (hrn : r ≤ Fintype.card V) (hf : G.CliqueFree (r + 1))
+  (hne : ¬Nonempty (G ≃g SimpleGraph.turanGraph (Fintype.card V) r)) :
+  √3 * ↑(Fintype.card V) * (↑(Fintype.card V) - 2) / 48 ≤
+    TripletTuran.index (SimpleGraph.turanGraph (Fintype.card V) r) - TripletTuran.index G
+TripletTuran.maximum {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) (hn : 3 ≤ Fintype.card V) (hr : 2 ≤ r)
+  (hrn : r ≤ Fintype.card V) (hf : G.CliqueFree (r + 1)) :
+  TripletTuran.index G ≤ TripletTuran.index (SimpleGraph.turanGraph (Fintype.card V) r) ∧
+    (TripletTuran.index G = TripletTuran.index (SimpleGraph.turanGraph (Fintype.card V) r) ↔
+      Nonempty (G ≃g SimpleGraph.turanGraph (Fintype.card V) r))
+TripletTuran.minimum_gap (n r : ℕ) (hn : 3 ≤ n) (hr : 2 ≤ r) (hrn : r ≤ n) :
+  ∃ G₀,
+    G₀.CliqueFree (r + 1) ∧
+      ¬Nonempty (G₀ ≃g SimpleGraph.turanGraph n r) ∧
+        √3 * ↑n * (↑n - 2) / 48 ≤ TripletTuran.index (SimpleGraph.turanGraph n r) - TripletTuran.index G₀ ∧
+          ∀ (H : SimpleGraph (Fin n)),
+            H.CliqueFree (r + 1) →
+              ¬Nonempty (H ≃g SimpleGraph.turanGraph n r) →
+                TripletTuran.index (SimpleGraph.turanGraph n r) - TripletTuran.index G₀ ≤
+                  TripletTuran.index (SimpleGraph.turanGraph n r) - TripletTuran.index H
+'TSO.balanced_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.mem_connectedTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.moment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.labelled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.counts_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.counts_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.cap_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.empty_competes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.mem_connectedTriples_iff_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.index_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.sum_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.sum_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.degrees_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.turan_colors' depends on axioms: [propext, Quot.sound]
+'TSO.colors_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.score_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.gap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.minimum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean -DwarningAsError=true StatementCheck.lean
+'StatementCheck.same_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.triangleFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.bijective_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.bipartiteIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.same_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.triangleFree_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.conjecture2' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean -DwarningAsError=true --run Replay.lean
+Project modules: 13. Distinct declarations: 154.
+Replaying declarations in a fresh dependency environment...
+  OK  TSO.balanced_sums
+  OK  TSO.balance
+  OK  TSO.mem_connectedTriples
+  OK  TripletTuran.moment_bounds
+  OK  TripletTuran.labelled_gap
+  OK  TSO.counts_le
+  OK  TSO.counts_multi
+  OK  TSO.cap_mono
+  OK  TSO.cap_deficit
+  OK  TSO.dominate
+  OK  TripletTuran.empty_competes
+  OK  TripletTuran.mem_connectedTriples_iff_induce
+  OK  TripletTuran.index_eq
+  OK  TripletTuran.index_iso
+  OK  TSO.multi_degree
+  OK  TSO.sum_part
+  OK  TSO.sum_multi
+  OK  TSO.multi_degree_sum
+  OK  TSO.multi_caps
+  OK  TSO.degrees_balanced
+  OK  TSO.turan_colors
+  OK  TSO.colors_balanced
+  OK  TSO.multi_degree_lower
+  OK  TSO.transfer
+  OK  TSO.score_gap
+  OK  TripletTuran.admissible
+  OK  TripletTuran.gap_positive
+  OK  TripletTuran.gap_bound
+  OK  TripletTuran.maximum
+  OK  TripletTuran.minimum_gap
+Kernel replay passed.
+Local Lean checks passed. Run Comparator separately.
+$ g++ -std=c++17 -O3 -Wall -Wextra -Werror tests/exhaustive.cpp -o /tmp/tmprea0dllu/exhaustive
+$ /tmp/tmprea0dllu/exhaustive
+n=3 r=2 admissible=7 winners=3 minimum_gap=[2.449489742783, 2.449489742784]
+n=3 r=3 admissible=8 winners=1 minimum_gap=[1.014611872353, 1.014611872355]
+n=4 r=2 admissible=41 winners=3 minimum_gap=[3.906532089480, 3.906532089487]
+n=4 r=3 admissible=63 winners=6 minimum_gap=[3.770636310328, 3.770636310336]
+n=4 r=4 admissible=64 winners=1 minimum_gap=[3.157566919940, 3.157566919948]
+n=5 r=2 admissible=388 winners=10 minimum_gap=[13.354036910451, 13.354036910466]
+n=5 r=3 admissible=958 winners=15 minimum_gap=[8.376444146492, 8.376444146508]
+n=5 r=4 admissible=1023 winners=10 minimum_gap=[7.069483279498, 7.069483279518]
+n=5 r=5 admissible=1024 winners=1 minimum_gap=[6.442227963338, 6.442227963358]
+n=6 r=2 admissible=5789 winners=10 minimum_gap=[10.742989781904, 10.742989781934]
+n=6 r=3 admissible=27626 winners=15 minimum_gap=[14.720423644749, 14.720423644788]
+n=6 r=4 admissible=32596 winners=45 minimum_gap=[12.242915157360, 12.242915157400]
+n=6 r=5 admissible=32767 winners=15 minimum_gap=[11.521834985176, 11.521834985216]
+n=6 r=6 admissible=32768 winners=1 minimum_gap=[10.876266008784, 10.876266008824]
+n=7 r=2 admissible=133501 winners=35 minimum_gap=[30.161025883864, 30.161025883919]
+n=7 r=3 admissible=1486597 winners=105 minimum_gap=[23.070893744538, 23.070893744605]
+n=7 r=4 admissible=2062844 winners=105 minimum_gap=[21.473949054112, 21.473949054181]
+n=7 r=5 admissible=2096731 winners=105 minimum_gap=[17.835389347911, 17.835389347981]
+n=7 r=6 admissible=2097151 winners=21 minimum_gap=[17.123549430239, 17.123549430309]
+n=7 r=7 admissible=2097152 winners=1 minimum_gap=[16.462372621895, 16.462372621965]
+Passed for 2131016 labeled graphs and 10109098 admissible graph/r pairs.
+All checks in verify.py passed.
