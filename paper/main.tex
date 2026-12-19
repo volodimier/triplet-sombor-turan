@@ -13,7 +13,7 @@
 \definecolor{pale}{HTML}{EFF7F6}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
  pdftitle={A quantitative Turán theorem for the triplet Sombor index},
- pdfauthor={Vova Osmuk (project maintainer)},
+ pdfauthor={Volodymyr Osmuk},
  pdfsubject={Extremal graph theory and Lean 4 formalization},
  pdfkeywords={triplet Sombor index, Turán graph, extremal graph theory, Lean 4}}
 \newcommand{\repo}{https://github.com/volodimier/triplet-sombor-turan}
@@ -50,8 +50,9 @@
 A quantitative Tur\'an theorem\\for the triplet Sombor index\par}
 \vspace{2pt}
 {\sffamily\small\color{muted}
-Project maintainer \href{https://github.com/volodimier}{\textbf{Vova Osmuk}}
-\enspace$\cdot$\enspace Lean 4 formalization
+\href{https://github.com/volodimier}{\textbf{Volodymyr Osmuk}} (Project lead)
+\enspace$\cdot$\enspace\href{https://orcid.org/0009-0000-4026-2249}{ORCID 0009-0000-4026-2249}
+\enspace$\cdot$\enspace Lean 4
 \enspace$\cdot$\enspace AI disclosure on page 5\par}
 \vspace{4pt}
 \lead{Abstract.}For $n\ge3$ and $2\le r\le n$, we determine the maximum triplet Sombor index among $n$-vertex graphs with no clique of size $r+1$. The balanced complete $r$-partite graph is the unique maximizer up to isomorphism. Every nonisomorphic competitor loses at least $\sqrt{3}\,n(n-2)/48$. We prove this by comparing vertex degrees, balancing the part sizes and controlling the spread of triple weights in the extremal graph. The argument allows disconnected competitors.
@@ -273,7 +274,7 @@ At $r=2$, \formal{StatementCheck}{StatementCheck.lean} derives the original conn
 
 \lead{Checks.}Lean kernel replay and local Comparator checks passed. The proofs use only \sym{propext}, \sym{Classical.choice} and \sym{Quot.sound}. The \href{\repo/blob/main/Palomar-Checks.txt}{verification report} describes the local sandbox configuration. A separate \href{\repo/blob/main/tests/exhaustive.cpp}{C++ test} enumerated all $2\,131\,016$ labelled graphs of orders three through seven. It bounded square roots with integer arithmetic in units of $10^{-12}$ and checked the gap and the winning shapes. The numerical table is a computational illustration outside the Lean proof.
 
-\lead{Authorship and scope.}Vova Osmuk directed the project. OpenAI ChatGPT and Codex generated the argument, formalization, tests and text. We make no claim of publication priority or independent human peer review.
+\lead{Authorship and scope.}Volodymyr Osmuk directed the project. OpenAI ChatGPT and Codex generated the argument, formalization, tests and text. We make no claim of publication priority or independent human peer review.
 
 \subhead{References}
 \begingroup\fontsize{10.5}{13.5}\selectfont\setlength{\parskip}{4pt}

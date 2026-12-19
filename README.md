@@ -1,6 +1,10 @@
 # A quantitative Turán theorem for the triplet Sombor index
 
+**Volodymyr Osmuk** (Project lead) · [@volodimier](https://github.com/volodimier) · [ORCID 0009-0000-4026-2249](https://orcid.org/0009-0000-4026-2249) · [Citation](CITATION.cff)
+
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean statements](Challenge.lean) · [Verification report](Palomar-Checks.txt)
+
+The verification report preserves the hashes from the [checked version](https://github.com/volodimier/triplet-sombor-turan/tree/4e2a401f8184e5b5beb3772da118f5c361df3f7b). The attribution update leaves every Lean file unchanged. [SHA256SUMS](SHA256SUMS) covers the current checkout.
 
 How should we connect $n$ dots to maximize the triplet Sombor index if no $r+1$ dots may all be joined to each other?
 
@@ -71,6 +75,6 @@ The project groups all five statements in one [Comparator configuration](compara
 
 ## Provenance
 
-Vova Osmuk ([@volodimier](https://github.com/volodimier)) directed the project. OpenAI ChatGPT and Codex generated the argument, formalization, tests and exposition. The project makes no claim of publication priority or human peer review. See [formalization.yaml](formalization.yaml) for sources, related Lean work by Pengcheng Zhou and Zachary J. Lewis in the triangle-free case, and the formal statement mapping.
+Volodymyr Osmuk directed the project. OpenAI ChatGPT and Codex generated the argument, formalization, tests and exposition. The project makes no claim of publication priority or human peer review. See [formalization.yaml](formalization.yaml) for sources, related Lean work by Pengcheng Zhou and Zachary J. Lewis in the triangle-free case, and the formal statement mapping.
 
 Released under the [MIT license](LICENSE).

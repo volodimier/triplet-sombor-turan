@@ -1,4 +1,6 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar supports structured ORCID records. The generic v0.4 schema
+# accepts only plain names in its author and maintainer lists.
+# https://palomar-registry.org/how-to-submit
 version: v0.4
 
 project:
@@ -11,8 +13,14 @@ project:
     up to isomorphism by the balanced complete r-partite graph T_r(n).
     The minimum loss among all other shapes exists and is at least
     √3 n(n−2)/48. Disconnected graphs are included.
-  authors: [volodimier]
-  responsible_maintainers: [volodimier]
+  authors:
+    - name: Volodymyr Osmuk
+      github: volodimier
+      orcid: "0009-0000-4026-2249"
+  responsible_maintainers:
+    - name: Volodymyr Osmuk
+      github: volodimier
+      orcid: "0009-0000-4026-2249"
   license: MIT
 
 classification:
@@ -91,7 +99,7 @@ automation:
         The maintainer requested a generalization of the earlier triplet
         Sombor project, including uniqueness, the gap and verification.
   notes: >-
-    The human maintainer Vova Osmuk (volodimier) directed the project. AI systems
+    Volodymyr Osmuk (volodimier) directed the project. AI systems
     generated the mathematical argument, formal proofs and exposition.
 
 fidelity:
