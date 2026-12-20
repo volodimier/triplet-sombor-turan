@@ -4,7 +4,9 @@
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean statements](Challenge.lean) · [Verification report](Palomar-Checks.txt)
 
-The verification report preserves the hashes from the [checked version](https://github.com/volodimier/triplet-sombor-turan/tree/4e2a401f8184e5b5beb3772da118f5c361df3f7b). The attribution update leaves every Lean file unchanged. [SHA256SUMS](SHA256SUMS) covers the current checkout.
+**Registered on 19 December 2026** · [PALOMAR-2026-12-19-000225 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000225&version=1) · [Verified commit 4e2a401f](https://github.com/volodimier/triplet-sombor-turan/tree/4e2a401f8184e5b5beb3772da118f5c361df3f7b) · [Hosted verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50282775473)
+
+The paper and proof guide were revised on 20 December 2026. All Lean files, dependency pins and Comparator settings match the registered commit. [SHA256SUMS](SHA256SUMS) covers the current checkout.
 
 How should we connect $n$ dots to maximize the triplet Sombor index if no $r+1$ dots may all be joined to each other?
 
@@ -67,11 +69,13 @@ Comparator is a separate check. On a compatible installation of Comparator with 
 lake comparator --config comparator.json --paranoid
 ```
 
-[Palomar-Checks.txt](Palomar-Checks.txt) records the local Comparator result, five further proof checkers, source hashes and metadata checks. The [machine-readable verdict](Comparator-report.json) records all six kernel outcomes. Its build and export steps appear as skipped because the run consumed separately prepared exports. The host blocked the standard nested sandbox. The local run used outer bubblewrap isolation with a seccomp filter blocking socket creation and disabled Comparator's inner sandbox. Hosted Palomar verification and review are separate steps.
+[Palomar-Checks.txt](Palomar-Checks.txt) and the [original Comparator report](Comparator-report.json) record the local checks. The host blocked the standard nested sandbox, so the local run used separately prepared exports, outer bubblewrap isolation and a seccomp filter blocking socket creation. This explains the skipped build and export steps and the `sandboxed: false` field.
 
-## Palomar submission
+On 19 December 2026, a separate AI review by Claude reported that the standard sandboxed command above passed on a fresh checkout of `4e2a401f` as an unprivileged user. All six kernels accepted the proofs. The original local reports retain their recorded settings and hashes.
 
-The project groups all five statements in one [Comparator configuration](comparator.json) and records their mathematical scope, dependencies and provenance in [formalization.yaml](formalization.yaml). For the [Palomar submission form](https://submit.palomar-registry.org/), use the repository `volodimier/triplet-sombor-turan`, the full commit hash of the verified version and the root-relative path `comparator.json`. This is a separate result from the earlier project on the three conjectures.
+## Registered statements
+
+The project groups all five statements in one [Comparator configuration](comparator.json) and records their mathematical scope, dependencies and provenance in [formalization.yaml](formalization.yaml). The [proof guide](Proof.md#evaluating-the-winning-score) also explains how to evaluate the maximum and discusses the [second-place question](Proof.md#how-close-is-the-gap-bound). These observations go beyond the five registered statements.
 
 ## Provenance
 

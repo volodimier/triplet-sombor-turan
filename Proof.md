@@ -80,7 +80,7 @@ $$
 \end{aligned}
 $$
 
-Here $m_B\le N$ and $N>0$, so $s>0$. As $s\le\sqrt3(n-1)$, division yields
+We used $m_B\le N$ in the last step. Since $2\le r\le n$, every vertex of $B$ has a neighbour in a different part. Thus $a\ge1$ and $0<s\le\sqrt3(n-1)$. Division yields
 
 $$
 F(B)-F(G)\ge\frac{3N}{8\sqrt3(n-1)}
@@ -90,3 +90,23 @@ $$
 This proves strict separation. Isomorphisms preserve the index, which gives the reverse direction of the equality characterization. The empty graph is a competitor for every allowed $n,r$. Finitely many labelled graphs exist, so some competitor realizes the smallest loss. The estimate applies to that graph too.
 
 Lean files [Variance](Turan/Variance.lean), [Examples](Turan/Examples.lean) and [Solution](Solution.lean) complete the proof.
+
+## Evaluating the winning score
+
+Write $n=rq+b$ with $0\le b<r$. The $r-b$ parts of size $q$ have $X=(r-b)q$ vertices altogether, each of degree $n-q$. The $b$ parts of size $q+1$ have $Y=b(q+1)$ vertices of degree $n-q-1$.
+
+A triple is connected exactly when it meets at least two parts. For $j=0,1,2,3$, start with $\binom Xj\binom Y{3-j}$ triples containing $j$ vertices from parts of size $q$. For $j=3$ subtract $(r-b)\binom q3$ and for $j=0$ subtract $b\binom{q+1}3$ to remove triples inside a single part. Calling the remaining counts $c_j$ gives
+
+$$
+F(B)=\sum_{j=0}^3 c_j\sqrt{j(n-q)^2+(3-j)(n-q-1)^2}.
+$$
+
+When $b=0$ every vertex has the same degree. Only $c_3$ contributes, giving $\sqrt3(n-q)(\binom n3-r\binom q3)$.
+
+## How close is the gap bound?
+
+The [later connected-set theorem](https://github.com/volodimier/connected-sombor-turan/blob/3c13c15bcb92b94d63bbbdac1577a802289aae2d/Challenge.lean) at set size three guarantees a loss of at least $\sqrt3\,n(n-2)t/12$, where $t$ is the edge count of $B$ minus that of $G$. For a nonwinner $t\ge1$, so this improves the earlier lower bound by a factor of at least four.
+
+At $n=r=3$, the triangle scores $2\sqrt3$ and the path scores $\sqrt6$. Every other graph on three vertices scores zero. The exact gap here is $16(2-\sqrt2)\approx9.373$ times the earlier bound, so no larger multiplier can hold at all orders.
+
+The second-place question in the paper asks whether **at least one** runner-up comes from moving one vertex between parts, rebuilding the complete multipartite graph and dropping empty parts. Exclude moves that merely permute the original sizes. For $(n,r)=(3,2)$ the edgeless graph and the graph with one edge tie at zero. Only the edgeless graph comes from this move. Classifying all ties is a separate problem.

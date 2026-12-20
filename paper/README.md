@@ -13,4 +13,4 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The checked PDF used pdfLaTeX from TeX Live 2025, Latin Modern and AMS fonts, geometry, amsmath, amssymb, booktabs, xcolor, fancyhdr, microtype, TikZ and hyperref. The build used `SOURCE_DATE_EPOCH=1797580800`. Font and TeX versions can change the PDF bytes.
+The checked PDF used pdfLaTeX from TeX Live 2025, Latin Modern and AMS fonts, geometry, amsmath, amssymb, booktabs, xcolor, fancyhdr, microtype, TikZ and hyperref. The build used `SOURCE_DATE_EPOCH=1797724800`. Font and TeX versions can change the PDF bytes.

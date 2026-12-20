@@ -21,7 +21,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\color{sea}\smallhead{EXTREMAL GRAPH THEORY}}
 \fancyhead[R]{\color{muted}\smallhead{TRIPLET SOMBOR INDEX}}
-\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research note\enspace / \enspace 18 December 2026}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research note\enspace / \enspace 18 December 2026\enspace / \enspace Revised 20 December 2026}
 \fancyfoot[R]{\color{sea}\smallhead{\thepage}}
 \renewcommand{\headrule}{\color{ruleblue}\hrule width\headwidth height0.55pt}
 \renewcommand{\footrule}{\color{ruleblue}\hrule width\headwidth height0.55pt\vskip5pt}
@@ -91,7 +91,7 @@ The minimum loss over nonisomorphic competitors exists and satisfies~\eqref{eq:g
 \[
  \F(T_3(6))=80\sqrt3.
 \]
-There are fifteen ways to pair six labels. All fifteen give the same graph up to relabelling.
+In general, if $q=n/r$ is an integer, each vertex has degree $n-q$. Only triples inside one part are disconnected, so $\F(B)=\sqrt3(n-q)\bigl(\binom n3-r\binom q3\bigr)$.
 \end{minipage}
 
 \vspace{4pt}
@@ -226,19 +226,19 @@ Since $0<s\le\sqrt3(n-1)$, division yields
 A clique in $B$ uses at most one vertex from each part. Vertices in the same part have a common neighbour in another part, so $B$ is connected. Isomorphisms preserve the index by relabelling triples. This proves admissibility and uniqueness.
 
 \subhead{What is the smallest loss?}
-The edgeless graph is admissible and is not isomorphic to $B$. Fix the vertex set $\{0,\ldots,n-1\}$. There are finitely many graphs on this set. Thus the set below is finite and nonempty, and its minimum satisfies
+On a fixed labelled vertex set there are finitely many competitors, including the edgeless graph. Thus the minimum exists and satisfies
 \[
  \delta_{n,r}:=\min_{\substack{|V(G)|=n,\ G\text{ is }K_{r+1}\text{-free}\\G\not\cong B}}
       \bigl(\F(B)-\F(G)\bigr)\ \ge\ \frac{\sqrt3}{48}\,n(n-2).
 \]
 This completes the proof of the theorem.\qedmark
 
-\lead{A finite comparison.}For six vertices the guaranteed loss is $\sqrt3/2\approx0.8660$ for every $r$. The actual minimum depends on $r$. The following values come from direct enumeration, rounded to six decimal places.
+\lead{A finite comparison.}For $n=r=3$ the triangle beats the path by $2\sqrt3-\sqrt6$, about $9.37$ times the bound. For $n=6$ the bound is $\sqrt3/2\approx0.8660$. Enumeration gives the following gaps to six decimal places.
 \begin{center}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rcrrr@{}}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcrrr@{}}
 \toprule
-$r$ & Part sizes & Admissible graphs & Labelled winners & $\delta_{6,r}$\\
+$r$ & Part sizes & Admissible labelled graphs & Labelled winners & $\delta_{6,r}$\\
 \midrule
 2 & $3,3$ & $5\,789$ & 10 & 10.742990\\
 3 & $2,2,2$ & $27\,626$ & 15 & 14.720424\\
@@ -248,7 +248,7 @@ $r$ & Part sizes & Admissible graphs & Labelled winners & $\delta_{6,r}$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The theorem gives a uniform lower bound. Determining $\delta_{n,r}$ exactly and classifying the graphs attaining it are further questions.
+\lead{Question.}Can one always attain $\delta_{n,r}$ by moving one vertex between parts of $B$ and rebuilding the complete multipartite graph? Discard empty parts and moves preserving the multiset of sizes. Other graphs may tie, as the one-edge and edgeless graphs do for $(n,r)=(3,2)$.
 
 \newpage
 \layout\pageheading{4}{Formalization and verification}
